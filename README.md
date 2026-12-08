@@ -229,6 +229,11 @@ combination.
 | -------------------------------------------------- | -------------------------------------------------------------------------- |
 | [`tool-git-intel`](./skills/tool-git-intel/)       | Deep git analysis: blame, hotspots, complexity trends, refactor candidates |
 | [`tool-stack-doctor`](./skills/tool-stack-doctor/) | Diagnoses your stack, flags risks, recommends upgrades with rationale      |
+| [`tool-windows-ops`](./skills/tool-windows-ops/) | Windows slowness, high CPU/RAM, startup bloat, event logs, disk health (read-only first) |
+| [`tool-windows-system-doctor`](./skills/tool-windows-system-doctor/) | Staged health check for slow PCs: load sources, drivers, kernel overhead, ranked fixes |
+| [`tool-windows-troubleshoot`](./skills/tool-windows-troubleshoot/) | Maps Windows symptoms to Microsoft TSS scenarios; read-only triage and package analysis |
+| [`tool-wifi-optimizer`](./skills/tool-wifi-optimizer/) | Wi-Fi lag, jitter, and packet loss: separates wireless from upstream and DNS |
+| [`tool-defender-cpu`](./skills/tool-defender-cpu/) | MsMpEng high CPU on dev machines: find the trigger, prefer process-level exclusions |
 
 ### 🔍 Review Skills — Quality gatekeepers
 
