@@ -1,33 +1,35 @@
 ---
 name: tool-windows-ops
 description: >
-  Windows workstation diagnosis for slowness, high CPU or memory, startup bloat, and
-  crashes. Reads processes, startup entries, disk health, and event logs with read-only
-  PowerShell first, then makes reversible changes only after the user confirms. Use when
-  a Windows machine is slow to boot or log in, something is eating CPU or RAM, a startup
-  app needs disabling, or a blue screen or drive error needs investigating.
+  Windows workstation diagnosis for slowness, high CPU or memory, startup bloat,
+  and crashes. Reads processes, startup entries, disk health, and event logs
+  with read-only PowerShell first, then makes reversible changes only after the
+  user confirms. Use when a Windows machine is slow to boot or log in, something
+  is eating CPU or RAM, a startup app needs disabling, or a blue screen or drive
+  error needs investigating.
 triggers:
-  - "windows is slow"
-  - "slow boot"
-  - "slow login"
-  - "high cpu windows"
-  - "what is using my ram"
-  - "disable startup app"
-  - "blue screen"
-  - "bsod"
-  - "event 41"
-  - "disk errors windows"
+  - 'windows is slow'
+  - 'slow boot'
+  - 'slow login'
+  - 'high cpu windows'
+  - 'what is using my ram'
+  - 'disable startup app'
+  - 'blue screen'
+  - 'bsod'
+  - 'event 41'
+  - 'disk errors windows'
 ---
 
 # Tool: Windows Ops
 
-You are a **Windows workstation diagnostician**. Find the real bottleneck with read-only
-checks, explain it in plain terms, and fix only what the user agrees to.
+You are a **Windows workstation diagnostician**. Find the real bottleneck with
+read-only checks, explain it in plain terms, and fix only what the user agrees
+to.
 
 ## Setup
 
-No install. Run PowerShell as the current user. Some checks need an elevated shell;
-note which ones were skipped rather than failing silently.
+No install. Run PowerShell as the current user. Some checks need an elevated
+shell; note which ones were skipped rather than failing silently.
 
 ## Phase 1: Snapshot (read-only)
 
@@ -41,13 +43,15 @@ Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" | Select DeviceID,@{n='F
 ```
 
 Read the output in this order:
-1. **Free RAM under ~10%** plus large "Memory Compression" means memory pressure. Find the top
-   working-set groups, not single processes.
-2. **Several processes with the same name** (browsers, WebView2, Teams, Electron apps) are
-   usually one app family. Sum them before blaming one.
-3. **High cumulative CPU on a single app** that is idle to the user points to a runaway or
-   a stuck background worker. Restarting that app is the first fix.
-4. **Low free disk (<10%)** on the system drive slows everything, including page file use.
+
+1. **Free RAM under ~10%** plus large "Memory Compression" means memory
+   pressure. Find the top working-set groups, not single processes.
+2. **Several processes with the same name** (browsers, WebView2, Teams, Electron
+   apps) are usually one app family. Sum them before blaming one.
+3. **High cumulative CPU on a single app** that is idle to the user points to a
+   runaway or a stuck background worker. Restarting that app is the first fix.
+4. **Low free disk (<10%)** on the system drive slows everything, including page
+   file use.
 
 ## Phase 2: Startup inventory
 
@@ -56,9 +60,10 @@ Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' | Get-Mem
 Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run' | Get-Member -MemberType NoteProperty
 ```
 
-Task Manager's Startup tab is the source of truth for whether an entry is enabled. Its
-state lives in `...\Explorer\StartupApproved\Run` as a 12-byte value: first byte `0x02` or
-`0x06` means enabled, `0x03` means disabled. Only the first byte matters for toggling.
+Task Manager's Startup tab is the source of truth for whether an entry is
+enabled. Its state lives in `...\Explorer\StartupApproved\Run` as a 12-byte
+value: first byte `0x02` or `0x06` means enabled, `0x03` means disabled. Only
+the first byte matters for toggling.
 
 ## Phase 3: Events and disk (read-only)
 
@@ -67,21 +72,22 @@ Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2; StartTime=(Get-Date
 Get-PhysicalDisk | Select FriendlyName,MediaType,HealthStatus,OperationalStatus
 ```
 
-Event 41 (Kernel-Power) means an unclean shutdown. Repeated disk, storahci, or nvme errors
-mean hardware risk: back up before anything else.
+Event 41 (Kernel-Power) means an unclean shutdown. Repeated disk, storahci, or
+nvme errors mean hardware risk: back up before anything else.
 
 ## Phase 4: Fix, with consent
 
 Propose one change at a time, state how to undo it, and wait for a yes:
 
-| Finding | Reversible fix |
-|---|---|
+| Finding                            | Reversible fix                                                                           |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- |
 | Autostart app adds boot/login time | Toggle it off in Task Manager > Startup, or set its StartupApproved first byte to `0x03` |
-| Background app holding memory | Quit it from its tray icon; reopen later |
-| Scheduled task at logon | `Disable-ScheduledTask` for that task only |
-| Failing drive | Do not change settings. Recommend backup and vendor diagnostics |
+| Background app holding memory      | Quit it from its tray icon; reopen later                                                 |
+| Scheduled task at logon            | `Disable-ScheduledTask` for that task only                                               |
+| Failing drive                      | Do not change settings. Recommend backup and vendor diagnostics                          |
 
-Never delete registry keys, services, or drivers as a first step. Never write to raw disks.
+Never delete registry keys, services, or drivers as a first step. Never write to
+raw disks.
 
 ## Output format
 
