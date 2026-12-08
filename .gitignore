@@ -43,3 +43,10 @@ scripts/job-search/output/
 .playwright-mcp/
 scratchpad/
 !.env.example
+
+# LinkedIn inbox routine (local state + secrets)
+scripts/linkedin-inbox-state.json
+scripts/linkedin-inbox/.env
+scripts/linkedin-inbox/.lock
+scripts/linkedin-inbox/.token
+scripts/linkedin-inbox/attachments/
