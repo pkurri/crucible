@@ -39,6 +39,16 @@ a game or interactive experience.
 - Add deterministic seams for tests: seeded RNG, fixed timesteps, fake clocks
 - Track performance budgets for FPS, memory, draw calls, bundle size, and load
 
+## Current Engine Notes
+
+- Godot 4.4+ ships Jolt physics built in; see `godot-3d-stack` for terrain,
+  voxels, effects and navigation addons.
+- All three major engines now have agent bridges (Epic's Unreal MCP plugin, MCP
+  for Unity, Godot's text scene files); see `game-editor-mcp-bridges`. Prefer an
+  engine whose changes the agent can prove headless.
+- Douyin and WeChat mini games favour HTML5 and Cocos Creator; Unity is
+  supported. See `douyin-mini-games`.
+
 ## Required Artifacts
 
 - `ENGINE_DECISION.md`: engine choice, rejected options, constraints
@@ -53,3 +63,5 @@ a game or interactive experience.
 - Keep game data serializable so save/load, replay, debugging, and balancing are
   possible.
 - Favor a playable vertical slice before building broad content.
+- Run the decision inside `workflow-gamedev-playbook` so the engine choice is
+  recorded with rejected options in `design.md`.

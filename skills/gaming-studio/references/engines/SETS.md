@@ -1,19 +1,33 @@
-# 🕹️ Engine-Specific Specialist Sets
+# Engine-Specific Specialist Sets
 
-The studio provides pre-configured specialist sets for major game engines. Use `/setup-engine <name>` to activate.
+Pick the set for the engine chosen in the game's design. Each set lists the
+specialist agents in this pack and the skills that carry the know-how.
 
-## 🦎 Godot Specialist Set
-- **Focus**: GDScript optimization, Scene-Tree architecture, Signals, and Resources.
-- **Rules**: [src/godot/**](file:///Users/aak/CascadeProjects/crucible/skills/gaming-studio/references/rules/godot.md)
-- **Specialist Agent**: `godot-specialist`
+## Godot 4
 
-## 📦 Unity Specialist Set
-- **Focus**: C# best practices, Component-based design, ScriptableObjects, and URP/HDRP.
-- **Rules**: [src/unity/**](file:///Users/aak/CascadeProjects/crucible/skills/gaming-studio/references/rules/unity.md)
-- **Specialist Agent**: `unity-specialist`
-- **MCP Bridge**: [mcp-unity](file:///Users/aak/CascadeProjects/crucible/skills/mcp-unity/SKILL.md)
+- **Focus:** GDScript, scene-tree architecture, signals, resources.
+- **Agents:** `agency--game-development--godot--godot-gameplay-scripter`,
+  `agency--game-development--godot--godot-shader-developer`,
+  `agency--game-development--godot--godot-multiplayer-engineer`.
+- **Skills:** `godot-3d-stack` (Jolt, Terrain3D, godot_voxel, Effekseer,
+  navigation), `game-engine-helper`.
 
-## 🎮 Unreal Specialist Set
-- **Focus**: C++ performance, Blueprints, GAS (Gameplay Ability System), and Nanite/Lumen.
-- **Rules**: [src/unreal/**](file:///Users/aak/CascadeProjects/crucible/skills/gaming-studio/references/rules/unreal.md)
-- **Specialist Agent**: `unreal-specialist`
+## Unity
+
+- **Focus:** C#, component design, ScriptableObjects, URP/HDRP.
+- **Agents:** `agency--game-development--unity--unity-architect`,
+  `agency--game-development--unity--unity-editor-tool-developer`,
+  `agency--game-development--unity--unity-shader-graph-artist`,
+  `agency--game-development--unity--unity-multiplayer-engineer`.
+- **MCP bridge:** [mcp-unity](../../../mcp-unity/SKILL.md) and
+  `game-editor-mcp-bridges`.
+
+## Unreal Engine 5
+
+- **Focus:** C++ performance, Blueprints, Gameplay Ability System, Nanite/Lumen.
+- **Agents:**
+  `agency--game-development--unreal-engine--unreal-systems-engineer`,
+  `agency--game-development--unreal-engine--unreal-technical-artist`,
+  `agency--game-development--unreal-engine--unreal-world-builder`,
+  `agency--game-development--unreal-engine--unreal-multiplayer-architect`.
+- **MCP bridge:** Epic's Unreal MCP plugin, see `game-editor-mcp-bridges`.

@@ -1,0 +1,14 @@
+{
+  "reference_device": "<the slowest device you promise to support>",
+  "budgets": [
+    {"id": "fps_p5", "limit": 55, "direction": "min", "unit": "fps"},
+    {
+      "id": "load_to_interactive_s",
+      "limit": 3,
+      "direction": "max",
+      "unit": "s"
+    },
+    {"id": "build_size_mb", "limit": 30, "direction": "max", "unit": "MB"},
+    {"id": "memory_peak_mb", "limit": 512, "direction": "max", "unit": "MB"}
+  ]
+}

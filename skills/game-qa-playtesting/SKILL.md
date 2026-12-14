@@ -64,3 +64,11 @@ Use this skill to turn a playable build into a shippable build.
 - Tutorial or first-use flow is understandable without developer explanation
 - Performance is measured under realistic content load
 - Accessibility exceptions are documented with follow-up tickets
+
+## Headless Bot Playtests
+
+Before human sessions, make the game playable by a bot: seeded runs, a fixed
+timestep stepped faster than real time, win/loss/crash/soft-lock results logged
+as JSON per run. Seeds are only added, never removed. A bot measures completion,
+pacing and regressions; people judge fun. The `headless-playtest` skill in the
+`gamedev-playbook` plugin has per-engine recipes (web, Godot, Unity, Unreal).

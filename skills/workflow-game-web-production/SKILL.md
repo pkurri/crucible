@@ -15,6 +15,11 @@ triggers:
 
 # Workflow: Game And Web Production
 
+For a game (not a general interactive web app), prefer
+`workflow-gamedev-playbook`: it adds a concept board, a human fun verdict,
+seeded bot playtests, measured budgets and an asset ledger, with gates checked
+by script.
+
 You are the production owner for a game or rich web application. Move from idea
 to release through gated artifacts so the project stays playable, testable, and
 deployable.

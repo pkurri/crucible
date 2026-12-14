@@ -1,0 +1,11 @@
+{
+  "name": "gamedev-playbook-local",
+  "owner": {"name": "aak"},
+  "plugins": [
+    {
+      "name": "gamedev-playbook",
+      "source": "./",
+      "description": "Phase-gated game development playbook: concept board, pillars, greybox fun gate, vertical slices, playtest evidence, budgets, asset ledger, release and live ops."
+    }
+  ]
+}

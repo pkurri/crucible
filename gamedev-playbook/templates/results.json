@@ -1,0 +1,15 @@
+{
+  "build": "<commit>",
+  "criteria": [
+    {
+      "id": "F-1",
+      "kind": "bot",
+      "must": true,
+      "threshold": "<= 90",
+      "measured": 71,
+      "pass": true,
+      "evidence": "playtest/runs/<timestamp>.json"
+    }
+  ],
+  "acceptance": [{"id": "AC-1", "pass": true, "evidence": "<test name>"}]
+}

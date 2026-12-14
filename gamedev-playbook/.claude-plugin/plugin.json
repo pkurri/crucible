@@ -1,0 +1,18 @@
+{
+  "name": "gamedev-playbook",
+  "version": "0.1.0",
+  "description": "A phase-gated playbook for making and shipping a game with Claude Code: brief, evidence-cited concept board with a human gate, pillars and design, greybox prototype with a human fun verdict, test-first vertical slices, bot and human playtest evidence, hardening against measured budgets, asset licence ledger, release and live ops.",
+  "author": {
+    "name": "aak"
+  },
+  "keywords": [
+    "game-development",
+    "playtesting",
+    "godot",
+    "unity",
+    "unreal",
+    "phaser",
+    "threejs",
+    "claude"
+  ]
+}
