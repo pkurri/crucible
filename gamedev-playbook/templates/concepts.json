@@ -1,0 +1,20 @@
+{
+  "game": "<slug>",
+  "concepts": [
+    {
+      "id": "C-1",
+      "title": "<short name>",
+      "hook": "<one sentence a stranger would repeat to a friend>",
+      "first_slice": "<the smallest playable thing that proves the hook>",
+      "fun": {
+        "hook": {"score": 4, "evidence": ["E-1"], "why": "<one line>"},
+        "loop_depth": {"score": 3, "evidence": ["E-2"], "why": "<one line>"}
+      },
+      "build": {
+        "scope_fit": {"score": 4, "evidence": ["E-3"], "why": "<one line>"}
+      },
+      "override": {"quadrant": null, "reason": ""}
+    }
+  ],
+  "recommendation": {"make_first": "", "not_now": "", "prove": ""}
+}

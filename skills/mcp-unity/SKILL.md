@@ -2,8 +2,8 @@
 name: mcp-unity
 description: >
   Unity Editor automation and integration via Model Context Protocol (MCP).
-  Enables AI assistants to manage assets, control scenes, edit scripts,
-  and automate Unity Editor tasks directly.
+  Enables AI assistants to manage assets, control scenes, edit scripts, and
+  automate Unity Editor tasks directly.
 triggers:
   - 'Unity Editor'
   - 'Unity MCP'
@@ -33,24 +33,41 @@ projects from the chat.
 
 ## 🛠️ MCP Tools
 
-- `manage_scene`: Add/Move/Delete GameObjects and manage multi-scene setups.
-- `manage_assets`: Import, delete, and organize project assets.
-- `manage_script`: Create/Edit C# scripts with `unity_reflect` for API checks.
-- `manage_build`: Trigger player builds and manage platform settings.
-- `manage_profiler`: Control profiler sessions and read frame timings.
-- `unity_docs`: Fetch official Unity documentation directly into context.
+Tool names as listed in the MCP for Unity docs (December 2026):
+
+- `manage_scene`, `manage_gameobject`, `manage_components`, `manage_prefabs`:
+  scene hierarchy and objects.
+- `manage_asset`, `manage_material`, `manage_shader`, `manage_texture`,
+  `manage_sprite`: assets.
+- `create_script`, `apply_text_edits`, `script_apply_edits`, `validate_script`,
+  `unity_reflect`: C# scripts with API checks.
+- `manage_build`, `manage_profiler`, `manage_physics`, `manage_ui`,
+  `manage_vfx`: build settings, profiling and subsystems.
+- `run_tests`, `get_test_job`, `read_console`: prove changes.
+- `unity_docs`: official Unity documentation into context.
+- `execute_code`, `execute_menu_item`, `batch_execute`: run arbitrary code or
+  menu items. Agree with the project owner which of these the agent may call
+  without asking.
 
 ## 📋 Setup Instructions
 
-1.  **Unity Side**: Install the `MCPForUnity` package via Git URL:
-    `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main`
-2.  **Server**: In Unity, go to `Window > MCP for Unity` and click **Start
-    Server**.
-3.  **Client**: Ensure the MCP server `http://localhost:8080/mcp` is configured
-    in your assistant's settings.
+Requires Unity 2021.3 LTS to 6.x and Python 3.10+ with uv.
+
+1. **Unity Side**: Package Manager > Add package from git URL:
+   `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main`. For
+   production, pin a release tag instead of `#main`. Alternative:
+   `openupm add com.coplaydev.unity-mcp`.
+2. **Client**: `Window > MCP for Unity > Configure All Detected Clients`.
+3. **Transport**: HTTP by default at `http://localhost:8080/mcp`.
+
+Alternative bridge: IvanMurzak's Unity-MCP (Unity 2022.3+, reaches compiled
+games, custom C# tools). Compare both in `game-editor-mcp-bridges`.
 
 ## ⚙️ Recommended Skill Chain
 
 - `gaming-studio` for high-level project orchestration.
 - `game-engine-helper` for initial architecture and engine decisions.
-- `unity-specialist` (Tier 3) for hands-on implementation.
+- `agency--game-development--unity--unity-architect` for hands-on
+  implementation.
+- `workflow-gamedev-playbook` for gates: headless tests via `run_tests` feed the
+  playtest evidence.

@@ -1,0 +1,14 @@
+{
+  "toolPath": "./BuildPatchTool/Engine/Binaries/Win64/BuildPatchTool.exe",
+  "organizationId": "o-xxxxxxxx",
+  "productId": "xxxxxxxx",
+  "artifactId": "xxxxxxxx",
+  "clientId": "xxxxxxxx",
+  "clientSecretEnvVar": "EGS_BPT_CLIENT_SECRET",
+  "buildRoot": "Build/Windows",
+  "buildVersion": "1.0.0-win64-abc1234",
+  "appLaunch": "MyGame.exe",
+  "appArgs": "",
+  "label": "Live",
+  "platform": "Windows"
+}

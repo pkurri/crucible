@@ -30,12 +30,13 @@ implements a full coordination system mirroring real studio hierarchy.
 
 ### Tier 3: Specialists (Tactical)
 
-- **Engine Specialists**: [Godot](file:///Users/aak/CascadeProjects/crucible/skills/gaming-studio/references/engines/SETS.md), Unity, Unreal.
+- **Engine Specialists**: Godot, Unity, Unreal. See
+  [engine specialist sets](references/engines/SETS.md).
 - **Design Specialists**: Level, Systems, Economy, UX, World-builder, Writer.
 - **Engineering Specialists**: AI, Gameplay, Network, UI, DevOps, Analytics.
 - **Support Specialists**: Technical Artist, QA Tester, Accessibility, Live Ops.
 
-Full Roster: [Studio Hierarchy](file:///Users/aak/CascadeProjects/crucible/skills/gaming-studio/references/agents/HIERARCHY.md)
+Full Roster: [Studio Hierarchy](references/agents/HIERARCHY.md)
 
 ## Execution Phases
 
@@ -53,6 +54,15 @@ Full Roster: [Studio Hierarchy](file:///Users/aak/CascadeProjects/crucible/skill
    - _Release Manager_ packages the build.
 
 ## Recommended Companion Skills
+
+- `workflow-gamedev-playbook`: the phase-gated playbook (concept board, fun
+  verdict, playtest evidence, budgets, asset ledger) that this studio's work
+  should pass through. Full kit in the `gamedev-playbook/` plugin.
+- `godot-3d-stack`: Jolt, Terrain3D, godot_voxel, Effekseer, navigation.
+- `game-editor-mcp-bridges`: Unreal, Unity and Blender MCP bridges and the agent
+  game studios (OpenGame, Game-Anything, Claude-Code-Game-Studios).
+- `game-ai-asset-generation`: music, facial animation and generated assets.
+- `douyin-mini-games`: China mini game platform requirements.
 
 - `workflow-game-web-production`: end-to-end production gates for games and
   interactive web apps.
