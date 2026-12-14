@@ -62,6 +62,49 @@ supported. Worth it for teams already on Perforce; otherwise use the layout
 below.
 [Horde](https://dev.epicgames.com/documentation/en-us/unreal-engine/horde-build-automation-for-unreal-engine)
 
+## Linux targets
+
+Build for Linux when you need dedicated servers, Linux CI agents or Steam Deck
+testing. The Epic Games Store does not need it: BuildPatchTool platforms are
+Windows, Win32 and Mac only.
+
+Cross-compiling is supported only from Windows. On a Mac, use a native Linux
+machine instead.
+
+| Item                 | UE 5.7-5.9 (current page)                          | UE 5.0 (5.0 page)                       |
+| -------------------- | -------------------------------------------------- | --------------------------------------- |
+| Compiler / toolchain | clang 20.1.8, toolchain v26 (5.6 uses v25)         | clang 11.0.1, v19 (5.0.2+: 13.0.1, v20) |
+| Development OS       | Ubuntu 22.04 or Rocky Linux 8                      | Ubuntu 20.04/22.04, CentOS 7            |
+| Vulkan driver        | NVIDIA 570+, AMD RADV 24.2.8+ (25.0+ recommended)  | NVIDIA 515.48+, AMD 21.11.3+            |
+| Target runtime       | kernel 4.18+, glibc 2.28+ (2.35+ if slow start)    | kernel 3.x+, glibc 2.17+                |
+| Recommended hardware | 4 cores at 2.5 GHz, 32 GB RAM, RTX 2080, 8 GB VRAM | 4 cores, 32 GB RAM, GTX 960+, 8 GB VRAM |
+
+Do not use toolchain v24 (clang 19) with 5.6 or 5.7. Lumen, MegaLights and Path
+Tracing need SM6 plus an RTX 2000, RX 6000 or Arc A-series class GPU (Path
+Tracing does not list Arc). Nanite and Virtual Shadow Maps need
+`VK_KHR_shader_atomic_int64`.
+
+To cross-compile from Windows:
+
+1. Install the cross toolchain for your engine version from the version table,
+   for example `v26_clang-20.1.8-rockylinux8.exe`.
+2. Check the install: `echo %LINUX_MULTIARCH_ROOT%` should print its folder.
+3. Restart the editor. Then package with `-platform=Linux`, or with
+   `-platform=Linux -server` for a dedicated server.
+
+To build natively on Linux from engine source, `Setup.sh` downloads the native
+toolchain. These steps are the standard source build; the requirements page does
+not list them.
+
+```bash
+./Setup.sh && ./GenerateProjectFiles.sh && make UnrealEditor
+```
+
+Sources:
+[current page](https://dev.epicgames.com/documentation/unreal-engine/linux-development-requirements-for-unreal-engine)
+and
+[5.0 page](https://dev.epicgames.com/documentation/unreal-engine/linux-development-requirements-for-unreal-engine?application_version=5.0).
+
 ## Recommended CI layout (this skill's recommendation)
 
 Hosted CI runners are too small for Unreal; use a **self-hosted Windows runner**
