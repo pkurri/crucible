@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T12:06:36.649Z",
+  "generatedAt": "2026-12-18T11:47:45.149Z",
   "platforms": [
     {
       "platform": "youtube",
@@ -8,8 +8,8 @@
     {
       "platform": "facebook",
       "page": "AAK Nation",
-      "followers": 33,
-      "followerEligibilityProgress": 0.0033,
+      "followers": 34,
+      "followerEligibilityProgress": 0.0034,
       "monetizationStatus": "not_eligible",
       "note": "In-stream ads eligibility also requires meeting Meta Partner Monetization Policies and a recent watch-time minimum — this only checks the follower count proxy. Verify actual status in Meta Business Suite."
     },
