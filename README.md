@@ -26,6 +26,8 @@ decisions with you.
   intelligence, market sweeps, and live HUD.
 - **[Sentinel & Auditor Guide](./docs/SENTINEL_AUDITOR_GUIDE.md)**: Real-time
   steering, semantic tracing, and agent evaluation (Forge Pro).
+- **[Creative Tool References](./docs/creative-tool-references.md)**:
+  Open-source video, 3D and audio tools, with licence warnings.
 - **[Monetization Strategy](./docs/MONETIZATION.md)**: Deep dive into the tiered
   Pro model.
 
