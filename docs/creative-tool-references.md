@@ -68,3 +68,21 @@ Clone a voice only with its owner's permission.
 Kokoro narration, ACE-Step music and whisper.cpp captions. Kokoro is the safer
 default for monetised videos because its weights are Apache-2.0. Check the
 ACE-Step weights' terms separately before publishing.
+
+## Game industry research
+
+Reading sources for market and design research, not tools. Checked on
+2026-12-25.
+
+| Source                       | What it is                                   | Use it for                                                         |
+| ---------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| [Naavik](https://naavik.co/) | Games research, consulting and advisory firm | Genre, company and trend analysis before committing to a game idea |
+
+Naavik's reading sections are the
+[Digest newsletter](https://naavik.co/digest/), the
+[podcast](https://naavik.co/podcast/),
+[Deep Dives](https://naavik.co/deepdives/) and the
+[Open Gaming Research Initiative](https://naavik.co/ogri/). Its homepage does
+not say which of these are free and which need a subscription. Its articles are
+copyrighted: link to them and summarise in your own words, do not copy them into
+a repository.
